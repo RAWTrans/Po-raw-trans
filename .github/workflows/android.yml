@@ -1,0 +1,31 @@
+
+name: Build PO RAW Trans APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'po-raw-trans-source.zip'
+      - '.github/workflows/android.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Extract project ZIP
+        run: |
+          unzip -o po-raw-trans-source.zip -d project
+
+      - name: Check project files
+        run: |
+          find project -maxdepth 4 -type f | sort
